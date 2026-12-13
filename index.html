@@ -2,9 +2,9 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>GRIDox</title>
-        <link rel="styelsheet" href="style.css">
+        <link rel="stylesheet" href="style.css">
     </head>
 
     <body>
@@ -15,6 +15,7 @@
             <div class="file-name" id="fileName">
                 Untitled spreadsheet
             </div>
+
             <div class="top-actions">
                 <button id="saveBtn">Save</button>
                 <button id="undoBtn">Undo</button>
@@ -32,7 +33,7 @@
             <button>Help</button>
         </nav>
 
-        <section class="tollbar">
+        <section class="toolbar">
 
             <button id="boldBtn"><b>B</b></button>
             <button id="italicBtn"><i>I</i></button>
@@ -56,10 +57,12 @@
 
             <div class="divider"></div>
 
-            <input 
-            type="text"
-            id="searchInput"
-            placeholder="Find...">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Find..."
+            >
+
         </section>
 
         <section class="formula-bar">
@@ -72,10 +75,12 @@
                 fx
             </div>
 
-            <input 
-            type="text"
-            id="formulaInput"
-            placeholder="Enter text or formula">
+            <input
+                type="text"
+                id="formulaInput"
+                placeholder="Enter text or formula"
+            >
+
         </section>
 
         <main class="spreadsheet-container">
@@ -93,7 +98,7 @@
                         <th>F</th>
                         <th>G</th>
                         <th>H</th>
-                        <ht>I</ht>
+                        <th>I</th>
                         <th>J</th>
                     </tr>
                 </thead>
@@ -129,6 +134,7 @@
                     </tr>
 
                     <tr>
+                        <th>3</th>
                         <td data-cell="A3"></td>
                         <td data-cell="B3"></td>
                         <td data-cell="C3"></td>
@@ -142,6 +148,7 @@
                     </tr>
 
                     <tr>
+                        <th>4</th>
                         <td data-cell="A4"></td>
                         <td data-cell="B4"></td>
                         <td data-cell="C4"></td>
@@ -155,6 +162,7 @@
                     </tr>
 
                     <tr>
+                        <th>5</th>
                         <td data-cell="A5"></td>
                         <td data-cell="B5"></td>
                         <td data-cell="C5"></td>
@@ -168,6 +176,7 @@
                     </tr>
 
                     <tr>
+                        <th>6</th>
                         <td data-cell="A6"></td>
                         <td data-cell="B6"></td>
                         <td data-cell="C6"></td>
@@ -181,6 +190,7 @@
                     </tr>
 
                     <tr>
+                        <th>7</th>
                         <td data-cell="A7"></td>
                         <td data-cell="B7"></td>
                         <td data-cell="C7"></td>
@@ -194,6 +204,7 @@
                     </tr>
 
                     <tr>
+                        <th>8</th>
                         <td data-cell="A8"></td>
                         <td data-cell="B8"></td>
                         <td data-cell="C8"></td>
@@ -207,6 +218,7 @@
                     </tr>
 
                     <tr>
+                        <th>9</th>
                         <td data-cell="A9"></td>
                         <td data-cell="B9"></td>
                         <td data-cell="C9"></td>
@@ -220,6 +232,7 @@
                     </tr>
 
                     <tr>
+                        <th>10</th>
                         <td data-cell="A10"></td>
                         <td data-cell="B10"></td>
                         <td data-cell="C10"></td>
@@ -231,22 +244,31 @@
                         <td data-cell="I10"></td>
                         <td data-cell="J10"></td>
                     </tr>
+
                 </tbody>
+
             </table>
+
         </main>
 
         <section class="sheet-bar">
+
             <button id="addSheetBtn">
                 +
             </button>
+
             <div class="sheet active">
                 Sheet 1
             </div>
+
         </section>
+
         <footer class="status-bar">
             <span id="statusText">Ready</span>
             <span id="cellCount">0 cells</span>
         </footer>
-        
+
+        <script src="script.js"></script>
+
     </body>
 </html>
