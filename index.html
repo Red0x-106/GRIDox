@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>GRIDox</title>
+        <link rel="styelsheet" href="style.css">
+    </head>
+
+    <body>
+
+        <header class="topbar">
+            <div class="logo">GRIDox</div>
+
+            <div class="file-name" id="fileName">
+                Untitled spreadsheet
+            </div>
+            <div class="top-actions">
+                <button id="saveBtn">Save</button>
+                <button id="undoBtn">Undo</button>
+                <button id="redoBtn">Redo</button>
+            </div>
+        </header>
+
+        <nav class="menu-bar">
+            <button>File</button>
+            <button>Edit</button>
+            <button>View</button>
+            <button>Insert</button>
+            <button>Format</button>
+            <button>Data</button>
+            <button>Help</button>
+        </nav>
+
+        <section class="tollbar">
+
+            <button id="boldBtn"><b>B</b></button>
+            <button id="italicBtn"><i>I</i></button>
+            <button id="underlineBtn"><u>U</u></button>
+
+            <div class="divider"></div>
+
+            <button id="alignLeftBtn">Left</button>
+            <button id="alignCenterBtn">Center</button>
+            <button id="alignRightBtn">Right</button>
+
+            <div class="divider"></div>
+
+            <button id="textColorBtn">Text</button>
+            <button id="cellColorBtn">Cell</button>
+
+            <div class="divider"></div>
+
+            <button id="addRowBtn">+ Row</button>
+            <button id="addColumnBtn">+ Column</button>
+
+            <div class="divider"></div>
+
+            <input 
+            type="text"
+            id="searchInput"
+            placeholder="Find...">
+        </section>
+
+        <section class="formula-bar">
+
+            <div class="name-box" id="nameBox">
+                A1
+            </div>
+
+            <div class="formula-symbol">
+                fx
+            </div>
+
+            <input 
+            type="text"
+            id="formulaInput"
+            placeholder="Enter text or formula">
+        </section>
+
+        <main class="spreadsheet-container">
+
+            <table id="spreadsheet">
+
+                <thead>
+                    <tr>
+                        <th class="corner"></th>
+                        <th>A</th>
+                        <th>B</th>
+                        <th>C</th>
+                        <th>D</th>
+                        <th>E</th>
+                        <th>F</th>
+                        <th>G</th>
+                        <th>H</th>
+                        <ht>I</ht>
+                        <th>J</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <th>1</th>
+                        <td data-cell="A1"></td>
+                        <td data-cell="B1"></td>
+                        <td data-cell="C1"></td>
+                        <td data-cell="D1"></td>
+                        <td data-cell="E1"></td>
+                        <td data-cell="F1"></td>
+                        <td data-cell="G1"></td>
+                        <td data-cell="H1"></td>
+                        <td data-cell="I1"></td>
+                        <td data-cell="J1"></td>
+                    </tr>
+
+                    <tr>
+                        <th>2</th>
+                        <td data-cell="A2"></td>
+                        <td data-cell="B2"></td>
+                        <td data-cell="C2"></td>
+                        <td data-cell="D2"></td>
+                        <td data-cell="E2"></td>
+                        <td data-cell="F2"></td>
+                        <td data-cell="G2"></td>
+                        <td data-cell="H2"></td>
+                        <td data-cell="I2"></td>
+                        <td data-cell="J2"></td>
+                    </tr>
+
+                    <tr>
+                        <td data-cell="A3"></td>
+                        <td data-cell="B3"></td>
+                        <td data-cell="C3"></td>
+                        <td data-cell="D3"></td>
+                        <td data-cell="E3"></td>
+                        <td data-cell="F3"></td>
+                        <td data-cell="G3"></td>
+                        <td data-cell="H3"></td>
+                        <td data-cell="I3"></td>
+                        <td data-cell="J3"></td>
+                    </tr>
+
+                    <tr>
+                        <td data-cell="A4"></td>
+                        <td data-cell="B4"></td>
+                        <td data-cell="C4"></td>
+                        <td data-cell="D4"></td>
+                        <td data-cell="E4"></td>
+                        <td data-cell="F4"></td>
+                        <td data-cell="G4"></td>
+                        <td data-cell="H4"></td>
+                        <td data-cell="I4"></td>
+                        <td data-cell="J4"></td>
+                    </tr>
+
+                    <tr>
+                        <td data-cell="A5"></td>
+                        <td data-cell="B5"></td>
+                        <td data-cell="C5"></td>
+                        <td data-cell="D5"></td>
+                        <td data-cell="E5"></td>
+                        <td data-cell="F5"></td>
+                        <td data-cell="G5"></td>
+                        <td data-cell="H5"></td>
+                        <td data-cell="I5"></td>
+                        <td data-cell="J5"></td>
+                    </tr>
+
+                    <tr>
+                        <td data-cell="A6"></td>
+                        <td data-cell="B6"></td>
+                        <td data-cell="C6"></td>
+                        <td data-cell="D6"></td>
+                        <td data-cell="E6"></td>
+                        <td data-cell="F6"></td>
+                        <td data-cell="G6"></td>
+                        <td data-cell="H6"></td>
+                        <td data-cell="I6"></td>
+                        <td data-cell="J6"></td>
+                    </tr>
+
+                    <tr>
+                        <td data-cell="A7"></td>
+                        <td data-cell="B7"></td>
+                        <td data-cell="C7"></td>
+                        <td data-cell="D7"></td>
+                        <td data-cell="E7"></td>
+                        <td data-cell="F7"></td>
+                        <td data-cell="G7"></td>
+                        <td data-cell="H7"></td>
+                        <td data-cell="I7"></td>
+                        <td data-cell="J7"></td>
+                    </tr>
+
+                    <tr>
+                        <td data-cell="A8"></td>
+                        <td data-cell="B8"></td>
+                        <td data-cell="C8"></td>
+                        <td data-cell="D8"></td>
+                        <td data-cell="E8"></td>
+                        <td data-cell="F8"></td>
+                        <td data-cell="G8"></td>
+                        <td data-cell="H8"></td>
+                        <td data-cell="I8"></td>
+                        <td data-cell="J8"></td>
+                    </tr>
+
+                    <tr>
+                        <td data-cell="A9"></td>
+                        <td data-cell="B9"></td>
+                        <td data-cell="C9"></td>
+                        <td data-cell="D9"></td>
+                        <td data-cell="E9"></td>
+                        <td data-cell="F9"></td>
+                        <td data-cell="G9"></td>
+                        <td data-cell="H9"></td>
+                        <td data-cell="I9"></td>
+                        <td data-cell="J9"></td>
+                    </tr>
+
+                    <tr>
+                        <td data-cell="A10"></td>
+                        <td data-cell="B10"></td>
+                        <td data-cell="C10"></td>
+                        <td data-cell="D10"></td>
+                        <td data-cell="E10"></td>
+                        <td data-cell="F10"></td>
+                        <td data-cell="G10"></td>
+                        <td data-cell="H10"></td>
+                        <td data-cell="I10"></td>
+                        <td data-cell="J10"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+
+        <section class="sheet-bar">
+            <button id="addSheetBtn">
+                +
+            </button>
+            <div class="sheet active">
+                Sheet 1
+            </div>
+        </section>
+        <footer class="status-bar">
+            <span id="statusText">Ready</span>
+            <span id="cellCount">0 cells</span>
+        </footer>
+        
+    </body>
+</html>
