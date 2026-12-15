@@ -1,0 +1,227 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #222222;
+    overflow: hidden;
+}
+
+.topbar {
+    height: 54px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    gap: 22px;
+    border-bottom: 1px solid #d6d6d6;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #222222;
+    letter-spacing: 0;
+}
+
+.file-name {
+    font-size: 14px;
+    color: #444444;
+    padding: 7px 10px;
+    border-radius: 4px;
+}
+
+.file-name:hover {
+    background: #f1f3f4;
+}
+.top-actions{
+    margin-left:auto;
+    display:flex;
+    gap:6px;
+}
+.top-actions button{
+    border:1px solid #dadce0;
+    background:white;
+    padding:7px 13px;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:14px;
+
+}
+
+.top-actions button:hover{
+    background:#f1f3f4;
+}
+
+.menu-bar{
+    height:34px;
+    display:flex;
+    align-items:center;
+    gap:4px;
+    padding:0 12px;
+    border-bottom:1px solid #dadce0;
+    background:#f8fcfa;
+}
+
+.menu-bar bottom{
+    border:none;
+    background:transparent;
+    padding:5px 9px;
+    font-size:13px;
+    color:#333;
+    cursor:pointer;
+    border-radius:4px;
+}
+
+.menu-bar button:hover{
+    background:#e8eaed;
+}
+.toolbar{
+    height:44px;
+    display:flex;
+    align-items:center;
+    gap:4px;
+    padding:0 10px;
+    border-bottom:1px solid #dadce0;
+    background:#f8f9fa;
+}
+
+.toolbar button{
+    min-width:30px;
+    height:30px;
+    padding:0 9px;
+    border:1px solid #dadce0;
+    background:white;
+    border-radius:4px;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.toolbar button:hover{
+    background:#e8eaed;
+}
+
+.toolbar input{
+    height:30px;
+    border:1px solid #dadce0;
+    border-radius:4px;
+    padding:0 8px;
+    outline:none;
+    background:white;
+}
+
+.toolbar input:focus{
+    border-color:#777;
+}
+
+#findInput{
+    width:130px;
+    margin-left:8px;
+}
+
+.formula-bar{
+    height:40px;
+    display:flex;
+    align-items:center;
+    border-bottom:1px solid #dadce0;
+    background:white;
+
+}
+
+.name-box{
+    width:75px;
+    height:30px;
+    margin:0 8px;
+    border:1px solid #dadce0;
+    border-radius:4px;
+    padding:0 8px;
+    font-size:14px;
+}
+
+.fx{
+    font-style:italic;
+    font-weight:bold;
+    color:#666;
+    margin-right:8px;
+
+}
+#formulaInput{
+    flex:1;
+    height:30px;
+    border:1px solid #dadce0;
+    border-radius:4px;
+    padding:0 9px;
+    outline:none;
+
+}
+
+#formulaInput:focus{
+    border-color:#777;
+
+}
+
+.spreadsheet-container{
+    width:100%;
+    height:calc(100vh - 204px);
+    overflow:auto;
+    background:white;
+}
+
+#spreadsheet{
+    border-collapse:collapse;
+    table-layout:fixed;
+    min-width:100%;
+}
+
+#spreadsheet th,
+#spreadsheet td{
+    border:1px solid #d9d9d9;
+    height:28px;
+    min-width:100px;
+    padding:4px 7px;
+    font-size:14px;
+    background:white;
+    white-space:nowrap;
+    overflow:hidden;
+
+}
+#spreadsheet thead th{
+    position:sticky;
+    top:0;
+    z-index:3;
+    height:28px;
+    background:#f3f3f3;
+    text-align:center;
+    font-weight:normal;
+    color:#444;
+
+}
+
+#spreadsheet thead th:first-child{
+    position:sticky;
+    left:0;
+    z-index:5;
+    width:48px;
+    min-width:48px;
+
+}
+
+#spreadsheet tbody th{
+    position: sticky;
+    left:0;
+    z-index:2;
+    width:42px;
+    min-width:42px;
+    background:#f3f3f3;
+    text-align:center;
+    font-weight:normal;
+    color:#444;
+}
+#spreadsheet td{
+    cursor:cell;
+}
+
