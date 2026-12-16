@@ -376,3 +376,218 @@ if (addColumnButton) {
 
 createGrid();
 selectCell(findCell("A1"));
+
+
+
+
+function selectCellByName(cellName) {
+    const cell = findCell(cellName);
+
+    if (cell) {
+        selectCell(cell);
+        cell.scrollIntoView({
+            block: "nearest",
+            inline: "nearest"
+        });
+    }
+}
+function getRowFromCell(cellName) {
+    const match = cellName.match(/\d+$/);
+
+    if (!match) {
+        return 1;
+    }
+
+    return parseInt(match[0]);
+}
+function getColumnFromCell(cellName) {
+    const match = cellName.match(/^[A-Z]+/);
+
+    if (!match) {
+        return 1;
+    }
+
+    const letters = match[0];
+
+    let column = 0;
+
+    for (let i = 0; i < letters.length; i++) {
+        column =
+            column * 26 +
+            (letters.charCodeAt(i) - 64);
+    }
+
+    return column;
+}
+
+function selectRange(startCell, endCell) {
+    if (!startCell || !endCell) {
+        return;
+    }
+
+    const startRow = getRowFromCell(startCell.dataset.cell);
+    const startColumn = getColumnFromCell(startCell.dataset.cell);
+
+    const endRow = getRowFromCell(endCell.dataset.cell);
+    const endColumn = getColumnFromCell(endCell.dataset.cell);
+
+    const minRow = Math.min(startRow, endRow);
+    const maxRow = Math.max(startRow, endRow);
+
+    const minColumn = Math.min(startColumn, endColumn);
+    const maxColumn = Math.max(startColumn, endColumn);
+
+    document.querySelectorAll("#spreadsheet td.selected").forEach(function(cell) {
+        cell.classList.remove("selected");
+    });
+
+    for (let row = minRow; row <= maxRow; row++) {
+        for (let column = minColumn; column <= maxColumn; column++) {
+            const cellName = getCellName(row, column);
+            const cell = findCell(cellName);
+
+            if (cell) {
+                cell.classList.add("selected");
+            }
+        }
+    }
+
+    selectedCell = endCell;
+
+    if (nameBox) {
+        nameBox.value = endCell.dataset.cell;
+    }
+
+    if (formulaInput) {
+        formulaInput.value =
+            cellData[endCell.dataset.cell] || "";
+    }
+
+    updateStatus();
+}
+
+let rangeStartCell = null;
+let isDragging = false;
+
+document.addEventListener("mousedown", function(event) {
+    const cell = event.target.closest("#spreadsheet td");
+
+    if (!cell) {
+        return;
+    }
+
+    rangeStartCell = cell;
+    isDragging = true;
+
+    selectCell(cell);
+});
+
+document.addEventListener("mouseover", function(event) {
+    if (!isDragging || !rangeStartCell) {
+        return;
+    }
+
+    const cell = event.target.closest("#spreadsheet td");
+
+    if (!cell) {
+        return;
+    }
+
+    selectRange(rangeStartCell, cell);
+});
+
+document.addEventListener("mouseup", function() {
+    isDragging = false;
+});
+
+document.addEventListener("keydown", function(event) {
+    if (!selectedCell) {
+        return;
+    }
+
+    if (
+        event.target.tagName === "INPUT" ||
+        event.target.tagName === "TEXTAREA"
+    ) {
+        return;
+    }
+
+    if (!event.shiftKey) {
+        return;
+    }
+
+    let rowChange = 0;
+    let columnChange = 0;
+
+    if (event.key === "ArrowUp") {
+        rowChange = -1;
+    }
+
+    if (event.key === "ArrowDown") {
+        rowChange = 1;
+    }
+
+    if (event.key === "ArrowLeft") {
+        columnChange = -1;
+    }
+
+    if (event.key === "ArrowRight") {
+        columnChange = 1;
+    }
+
+    if (rowChange === 0 && columnChange === 0) {
+        return;
+    }
+
+    event.preventDefault();
+
+    const currentRow = getRowFromCell(selectedCell.dataset.cell);
+    const currentColumn = getColumnFromCell(selectedCell.dataset.cell);
+
+    let newRow = currentRow + rowChange;
+    let newColumn = currentColumn + columnChange;
+
+    if (newRow < 1) {
+        newRow = 1;
+    }
+
+    if (newColumn < 1) {
+        newColumn = 1;
+    }
+
+    if (newRow > rowCount) {
+        newRow = rowCount;
+    }
+
+    if (newColumn > columnCount) {
+        newColumn = columnCount;
+    }
+
+    const newCell = findCell(
+        getCellName(newRow, newColumn)
+    );
+
+    if (!newCell) {
+        return;
+    }
+
+    if (!rangeStartCell) {
+        rangeStartCell = selectedCell;
+    }
+
+    selectRange(rangeStartCell, newCell);
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key !== "Escape") {
+        return;
+    }
+
+    if (rangeStartCell) {
+        rangeStartCell = null;
+
+        if (selectedCell) {
+            selectCell(selectedCell);
+        }
+    }
+});
