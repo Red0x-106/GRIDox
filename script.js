@@ -591,3 +591,149 @@ document.addEventListener("keydown", function(event) {
         }
     }
 });
+
+
+const cellFormatting = {};
+
+function getCellFormatting(cellName) {
+    if (!cellFormatting[cellName]) {
+        cellFormatting[cellName] = {
+            bold: false,
+            italic: false,
+            underline: false,
+            align: "left"
+        };
+    }
+
+    return cellFormatting[cellName];
+}
+
+function applyCellFormatting(cell) {
+    if (!cell) {
+        return;
+    }
+
+    const formatting = getCellFormatting(cell.dataset.cell);
+
+    cell.style.fontWeight =
+        formatting.bold ? "bold" : "normal";
+
+    cell.style.fontStyle =
+        formatting.italic ? "italic" : "normal";
+
+    cell.style.textDecoration =
+        formatting.underline ? "underline" : "none";
+
+    cell.style.textAlign = formatting.align;
+}
+
+function toggleBold() {
+    const selectedCells =
+        document.querySelectorAll("#spreadsheet td.selected");
+
+    selectedCells.forEach(function(cell) {
+        const formatting =
+            getCellFormatting(cell.dataset.cell);
+
+        formatting.bold = !formatting.bold;
+
+        applyCellFormatting(cell);
+    });
+}
+
+function toggleItalic() {
+    const selectedCells =
+        document.querySelectorAll("#spreadsheet td.selected");
+
+    selectedCells.forEach(function(cell) {
+        const formatting =
+            getCellFormatting(cell.dataset.cell);
+
+        formatting.italic = !formatting.italic;
+
+        applyCellFormatting(cell);
+    });
+}
+
+function toggleUnderline() {
+    const selectedCells =
+        document.querySelectorAll("#spreadsheet td.selected");
+
+    selectedCells.forEach(function(cell) {
+        const formatting =
+            getCellFormatting(cell.dataset.cell);
+
+        formatting.underline = !formatting.underline;
+
+        applyCellFormatting(cell);
+    });
+}
+
+function setAlignment(alignment) {
+    const selectedCells =
+        document.querySelectorAll("#spreadsheet td.selected");
+
+    selectedCells.forEach(function(cell) {
+        const formatting =
+            getCellFormatting(cell.dataset.cell);
+
+        formatting.align = alignment;
+
+        applyCellFormatting(cell);
+    });
+}
+
+const boldButton =
+    document.getElementById("boldBtn");
+
+if (boldButton) {
+    boldButton.addEventListener("click", function() {
+        toggleBold();
+    });
+}
+
+
+const italicButton =
+    document.getElementById("italicBtn");
+
+if (italicButton) {
+    italicButton.addEventListener("click", function() {
+        toggleItalic();
+    });
+}
+
+const underlineButton =
+    document.getElementById("underlineBtn");
+
+if (underlineButton) {
+    underlineButton.addEventListener("click", function() {
+        toggleUnderline();
+    });
+}
+
+
+const alignLeftButton =
+    document.getElementById("alignLeftBtn");
+
+if (alignLeftButton) {
+    alignLeftButton.addEventListener("click", function() {
+        setAlignment("left");
+    });
+}
+const alignCenterButton =
+    document.getElementById("alignCenterBtn");
+
+if (alignCenterButton) {
+    alignCenterButton.addEventListener("click", function() {
+        setAlignment("center");
+    });
+}
+
+const alignRightButton =
+    document.getElementById("alignRightBtn");
+
+if (alignRightButton) {
+    alignRightButton.addEventListener("click", function() {
+        setAlignment("right");
+    });
+}
