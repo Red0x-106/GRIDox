@@ -737,3 +737,252 @@ if (alignRightButton) {
         setAlignment("right");
     });
 }
+
+function getCellValue(cellName, visited = []) {
+    const rawValue = cellData[cellName];
+
+    if (rawValue === undefined || rawValue === "") {
+        return 0;
+    }
+
+    if (!isNaN(rawValue)) {
+        return Number(rawValue);
+    }
+
+
+    if (typeof rawValue !== "string" || !rawValue.startsWith("=")) {
+        return 0;
+    }
+
+
+    if (visited.includes(cellName)) {
+        throw new Error("#CIRC!");
+    }
+
+    const newVisited = [...visited, cellName];
+
+    let formula = rawValue.substring(1).toUpperCase();
+
+    formula = formula.replace(/[A-Z]+[0-9]+/g, function(reference) {
+        return getCellValue(reference, newVisited);
+    });
+
+    return calculateExpression(formula);
+}
+
+function calculateExpression(expression) {
+    let position = 0;
+
+    function skipSpaces() {
+        while (expression[position] === " ") {
+            position++;
+        }
+    }
+
+    function parseNumber() {
+        skipSpaces();
+
+        let start = position;
+
+        while (
+            position < expression.length &&
+            /[0-9.]/.test(expression[position])
+        ) {
+            position++;
+        }
+
+        if (start === position) {
+            throw new Error("#VALUE!");
+        }
+
+        return Number(expression.slice(start, position));
+    }
+
+    function parseFactor() {
+        skipSpaces();
+
+        if (expression[position] === "-") {
+            position++;
+            return -parseFactor();
+        }
+
+
+        if (expression[position] === "(") {
+            position++;
+
+            const value = parseExpression();
+
+            skipSpaces();
+
+            if (expression[position] !== ")") {
+                throw new Error("#VALUE!");
+            }
+
+            position++;
+
+            return value;
+        }
+
+        return parseNumber();
+    }
+
+    function parseTerm() {
+        let value = parseFactor();
+
+        while (true) {
+            skipSpaces();
+
+            const operator = expression[position];
+
+            if (operator !== "*" && operator !== "/") {
+                break;
+            }
+
+            position++;
+
+            const nextValue = parseFactor();
+
+            if (operator === "*") {
+                value *= nextValue;
+            }
+
+            if (operator === "/") {
+                if (nextValue === 0) {
+                    throw new Error("#DIV/0!");
+                }
+
+                value /= nextValue;
+            }
+        }
+
+        return value;
+    }
+
+    function parseExpression() {
+        let value = parseTerm();
+
+        while (true) {
+            skipSpaces();
+
+            const operator = expression[position];
+
+            if (operator !== "+" && operator !== "-") {
+                break;
+            }
+
+            position++;
+
+            const nextValue = parseTerm();
+
+            if (operator === "+") {
+                value += nextValue;
+            }
+
+            if (operator === "-") {
+                value -= nextValue;
+            }
+        }
+
+        return value;
+    }
+
+    const result = parseExpression();
+
+    skipSpaces();
+
+    if (position < expression.length) {
+        throw new Error("#VALUE!");
+    }
+
+    return result;
+}
+
+function getDisplayedValue(cellName) {
+    const rawValue = cellData[cellName];
+
+    if (
+        rawValue === undefined ||
+        rawValue === ""
+    ) {
+        return "";
+    }
+
+    if (
+        typeof rawValue === "string" &&
+        rawValue.startsWith("=")
+    ) {
+        try {
+            return getCellValue(cellName);
+        } catch (error) {
+            return error.message;
+        }
+    }
+
+    return rawValue;
+}
+
+function refreshCell(cell) {
+    if (!cell) {
+        return;
+    }
+
+    cell.textContent =
+        getDisplayedValue(cell.dataset.cell);
+
+    applyCellFormatting(cell);
+}
+
+function refreshAllCells() {
+    document
+        .querySelectorAll("#spreadsheet td")
+        .forEach(function(cell) {
+            refreshCell(cell);
+        });
+}
+
+function refreshAfterFormulaChange() {
+    refreshAllCells();
+
+    if (selectedCell) {
+        selectedCell.classList.add("selected");
+    }
+
+    updateStatus();
+}
+
+function saveFormulaCell(cell, value) {
+    if (!cell) {
+        return;
+    }
+
+    const cellName = cell.dataset.cell;
+
+    cellData[cellName] = value;
+
+    refreshAfterFormulaChange();
+
+    selectCell(cell);
+}
+
+if (formulaInput) {
+    formulaInput.addEventListener("keydown", function(event) {
+        if (event.key !== "Enter") {
+            return;
+        }
+
+        event.preventDefault();
+
+        if (!selectedCell) {
+            return;
+        }
+
+        saveFormulaCell(
+            selectedCell,
+            formulaInput.value
+        );
+
+        moveSelection(1, 0);
+    });
+
+refreshAllCells();
+} 
