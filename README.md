@@ -23,6 +23,11 @@ It has things like :-
 - text alignment
 - adding rows and columns
 
+
+https://github.com/user-attachments/assets/3eb70388-8fe3-4d1e-ba8f-0e4e96f3ed1e
+
+
+
 ## how to use?
 
 First select any cell and type something in it.
@@ -56,7 +61,9 @@ You can use brackets too:
 `=(A1+A2)*2`
 
 
-https://github.com/user-attachments/assets/2b02ef01-9c7d-483e-ab48-96c0d12d39e8
+https://github.com/user-attachments/assets/1d5375cd-c134-4bb3-a27e-9a571a7bb28e
+
+
 
 
 The formula bar can also be used to enter or edit the value or formula of the selected cell.
