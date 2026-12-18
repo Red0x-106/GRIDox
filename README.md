@@ -56,6 +56,8 @@ You can use brackets too:
 `=(A1+A2)*2`
 
 
+https://github.com/user-attachments/assets/2b02ef01-9c7d-483e-ab48-96c0d12d39e8
+
 
 The formula bar can also be used to enter or edit the value or formula of the selected cell.
 
@@ -76,6 +78,9 @@ You can select multiple cells by dragging across them and then apply the formatt
 This is the **first version of GRIDox**.
 
 It currently has basic spreadsheet features, formulas and working format buttons. More spreadsheet features can be added in future versions.
+
+Don't judge the options as they dont work..
+*_* 
 
 ## ai-usage
 
