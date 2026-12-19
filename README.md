@@ -1,7 +1,7 @@
 ## about
 GRIDox is a spreadsheet based web app where u can create and edit data in cells. This is the first version of GRIDox with basic spreadsheet features, formulas and formatting buttons.
 
-site link = https://red0x-106.github.io/GRIDox/
+site link = [gridox.red0x.xyz](https://gridox.red0x.xyz/)
 <img width="1359" height="626" alt="image" src="https://github.com/user-attachments/assets/a75fea40-6142-467e-a42e-ddbd188d21fd" />
 
 
