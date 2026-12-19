@@ -29,7 +29,7 @@ https://github.com/user-attachments/assets/3eb70388-8fe3-4d1e-ba8f-0e4e96f3ed1e
 
 ## how to use?
 
-First select any cell and type something in it.
+First select any cell and double click on it to type something in it.
 
 For example:
 
