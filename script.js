@@ -2,8 +2,8 @@ const spreadsheet = document.getElementById("spreadsheet");
 const formulaInput = document.getElementById("formulaInput");
 const nameBox = document.querySelector(".name-box");
 
-const addRowButton = document.querySelector(".toolbar button:nth-of-type(9)");
-const addColumnButton = document.querySelector(".toolbar button:nth-of-type(10)");
+const addRowButton = document.getElementById("addRowBtn");
+const addColumnButton = document.getElementById("addColumnBtn");
 let rowCount = 10;
 let columnCount = 10;
 let selectedCell = null;
@@ -985,4 +985,4 @@ if (formulaInput) {
     });
 
 refreshAllCells();
-} 
+}
